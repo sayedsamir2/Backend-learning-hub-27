@@ -13,4 +13,20 @@ export interface ITreasure extends Document {
 //   value:       Number, required
 //   description: String, optional
 
-export const Treasure = mongoose.model<ITreasure>("Treasure", /* treasureSchema */ new mongoose.Schema({}));
+export const Treasure = mongoose.model<ITreasure>("Treasure", /* treasureSchema */ new mongoose.Schema({
+  name:{
+    type: String,
+    required: true
+  },
+  category: {
+    type: String,
+    required: true
+  },
+  value: {
+    type: Number,
+    required: true
+  },
+  description: {
+    type: String,
+  }
+}));

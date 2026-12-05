@@ -14,4 +14,15 @@ const app: Application = express();
 // TODO: mount treasureRouter on "/treasures"
 // TODO: mount swagger UI on "/api-docs"
 
+app.use(express.json());
+app.use(logger);
+
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
+app.use("/auth", authRouter);
+app.use("/treasures", treasureRouter);
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 export default app;
